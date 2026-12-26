@@ -1,0 +1,151 @@
+/* =========================================================
+   BOX 1: CONTENEDOR PRINCIPAL (.hero-burger)
+   - Define las variables CSS de tema (claro por defecto)
+   - Ocupa el 100% del alto visible (100dvh) y centra el hero
+   ========================================================= */
+.hero-burger {
+    /* Variables Modo Claro (por defecto) */
+    --bg-color: #ffffff;
+    --para-gradient: linear-gradient(180deg, #eaff00 0%, #ff9900 55%, #ff4d00 100%);
+    --para-shadow: 0 0 40px rgba(255, 115, 0, 0.25);
+    --para-border-left: 2px solid rgba(255, 240, 120, 0.55);
+    --para-border-right: 2px solid rgba(255, 77, 0, 0.55);
+    --title-color: #fff7e6;
+    --title-shadow:
+            0 3px 0 #ff5500,
+            0 7px 0 #e63e00,
+            0 12px 24px rgba(255, 77, 0, 0.75);
+    --burger-filter: drop-shadow(0 6px 10px rgba(62, 27, 8, 0.28));
+    --btn-bg: #18181b;
+    --btn-text: #ffffff;
+    --btn-border: rgba(0, 0, 0, 0.15);
+
+    position: relative;
+    width: 100%;
+    min-height: 100dvh;
+    overflow: clip; /* Recorta bordes inclinados y halos sin crear scroll */
+    display: grid;
+    place-items: center;
+    background-color: var(--bg-color);
+    transition: background-color 0.35s ease;
+}
+
+/* =========================================================
+   BOX 1B: OVERRIDE DE VARIABLES EN MODO OSCURO
+   - Fondo negro, neón más intenso, bordes luminosos y burgers más brillantes
+   ========================================================= */
+.hero-burger.dark-mode {
+    --bg-color: #09090d;
+    --para-gradient: linear-gradient(180deg, #f5ff00 0%, #ff7b00 50%, #ff2a00 100%);
+    --para-shadow:
+            0 0 24px rgba(255, 106, 0, 0.85),
+            0 0 70px rgba(255, 42, 0, 0.45);
+    --para-border-left: 2px solid rgba(245, 255, 0, 0.9);
+    --para-border-right: 2px solid rgba(255, 60, 0, 0.95);
+    --title-color: #ffffff;
+    --title-shadow:
+            0 3px 0 #ff6a00,
+            0 7px 0 #ff2a00,
+            0 0 22px rgba(255, 106, 0, 0.95),
+            0 0 48px rgba(255, 42, 0, 0.8);
+    --burger-filter: brightness(1.45) saturate(1.35)
+    drop-shadow(0 0 10px rgba(255, 153, 0, 0.65));
+    --btn-bg: #181820;
+    --btn-text: #f5ff00;
+    --btn-border: #ff6a00;
+}
+
+/* =========================================================
+   BOX 2: PARALELOGRAMO CENTRAL (.hero-parallelogram)
+   - Franja inclinada de arriba a abajo con degradado y bordes neón
+   ========================================================= */
+.hero-parallelogram {
+    position: absolute;
+    top: -10%;
+    bottom: -10%;
+    width: min(56vw, 680px);
+    background: var(--para-gradient);
+    transform: skewX(-18deg);
+    border-left: var(--para-border-left);
+    border-right: var(--para-border-right);
+    z-index: 1;
+    box-shadow: var(--para-shadow);
+    transition:
+            box-shadow 0.35s ease,
+            background 0.35s ease,
+            border-color 0.35s ease;
+}
+
+/* =========================================================
+   BOX 3: CAPA DE HAMBURGUESAS (.hero-burgers-layer)
+   - Contenedor invisible que agrupa todas las hamburguesas aleatorias
+   ========================================================= */
+.hero-burgers-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* =========================================================
+   BOX 3B: CADA HAMBURGUESA INDIVIDUAL (.burger-item)
+   - Recibe posición/rotación inline desde JS y brillo/sombra desde CSS
+   ========================================================= */
+.burger-item {
+    position: absolute;
+    user-select: none;
+    filter: var(--burger-filter);
+    transition: filter 0.35s ease;
+}
+
+/* =========================================================
+   BOX 4: TÍTULO PRINCIPAL (.hero-title)
+   - "I want my burger" centrado, inclinado y con sombreado naranja
+   ========================================================= */
+.hero-title {
+    position: relative;
+    z-index: 3;
+    margin: 0 1rem;
+    font-family: "Pacifico", cursive;
+    font-size: clamp(2.6rem, 8vw, 6.2rem);
+    line-height: 1.05;
+    color: var(--title-color);
+    text-align: center;
+    transform: rotate(-4deg);
+    text-shadow: var(--title-shadow);
+    transition: color 0.35s ease, text-shadow 0.35s ease;
+}
+
+/* =========================================================
+   BOX 5: BOTÓN DE MODO OSCURO / CLARO (.theme-toggle-btn)
+   - Control flotante en la esquina superior derecha
+   ========================================================= */
+.theme-toggle-btn {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    z-index: 4;
+    padding: 0.6rem 1rem;
+    border-radius: 999px;
+    border: 2px solid var(--btn-border);
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    transition:
+            transform 0.15s ease,
+            background-color 0.3s ease,
+            color 0.3s ease,
+            border-color 0.3s ease,
+            box-shadow 0.3s ease;
+}
+
+.theme-toggle-btn:hover {
+    transform: translateY(-2px);
+}
+
+.hero-burger.dark-mode .theme-toggle-btn {
+    box-shadow: 0 0 16px rgba(255, 106, 0, 0.65);
+}

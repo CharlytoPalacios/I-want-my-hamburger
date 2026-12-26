@@ -1,0 +1,11 @@
+.contenedor {
+  text-align: center;
+  margin-top: 80px;
+  font-family: sans-serif;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
