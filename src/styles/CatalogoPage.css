@@ -1,0 +1,69 @@
+/* =========================================================
+   BOX 1: PÁGINA VACÍA DE CATÁLOGO (SIN FRANJA DIAGONAL)
+   ========================================================= */
+.catalogo-page {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    min-height: 100dvh;
+    padding: 5.5rem 1.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.catalogo-header {
+    width: min(92vw, 960px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+    text-align: center;
+}
+
+.catalogo-back-btn {
+    align-self: flex-start;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 106, 0, 0.75);
+    background-color: rgba(9, 9, 13, 0.85);
+    color: #ff9429;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(255, 60, 0, 0.28);
+    transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.catalogo-back-btn:hover {
+    transform: translateX(-3px);
+    border-color: #ffe600;
+    color: #ffe600;
+}
+
+.catalogo-title {
+    font-family: "Pacifico", cursive;
+    font-size: clamp(2.1rem, 5.5vw, 3.8rem);
+    color: #ff9429;
+    text-shadow:
+            0 2px 0 #8a1600,
+            0 0 14px rgba(255, 90, 0, 0.8),
+            0 0 28px rgba(255, 34, 0, 0.55);
+}
+
+.catalogo-fire-line {
+    width: min(75vw, 320px);
+    height: 8px;
+    background: linear-gradient(90deg, #ff1e00, #ff6a00, #ffe600, #ff3300);
+    clip-path: polygon(
+            0% 80%, 10% 15%, 22% 78%, 36% 10%, 50% 75%,
+            64% 12%, 78% 78%, 90% 20%, 100% 82%, 96% 100%, 4% 100%
+    );
+    filter: drop-shadow(0 0 6px #ff3300) drop-shadow(0 0 12px #ff8800);
+}
+
+/* Espacio limpio preparado para futuras tarjetas */
+.catalogo-empty-stage {
+    width: min(92vw, 1100px);
+    min-height: 60vh;
+}

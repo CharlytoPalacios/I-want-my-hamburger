@@ -1,0 +1,271 @@
+/* =========================================================
+   BOX 1: BOTÓN DEL MENÚ + GIRO LEVE TIPO PLANCHA
+   ========================================================= */
+.burger-menu-trigger {
+    position: fixed;
+    top: 1.25rem;
+    left: 1.25rem;
+    z-index: 120;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    border: 2px solid #ff6a00;
+    background-color: #09090d;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    box-shadow:
+            0 0 14px rgba(255, 106, 0, 0.45),
+            inset 0 0 8px rgba(255, 60, 0, 0.25);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.burger-menu-trigger:hover {
+    border-color: #ffae00;
+    box-shadow: 0 0 20px rgba(255, 123, 0, 0.75);
+}
+
+.trigger-line {
+    width: 22px;
+    height: 2.5px;
+    border-radius: 99px;
+    background-color: #ff8c00;
+    box-shadow: 0 0 6px rgba(255, 106, 0, 0.9);
+    transition: transform 0.3s ease, opacity 0.2s ease, background-color 0.25s ease;
+}
+
+/* Giro leve de lado a lado (como cocinándose en la plancha) al abrir */
+.burger-menu-trigger.is-open {
+    animation: grillSizzle 0.55s ease-in-out;
+    border-color: #ff9429;
+}
+
+@keyframes grillSizzle {
+    0%   { transform: rotate(0deg) scale(1); }
+    20%  { transform: rotate(-14deg) scale(1.06); }
+    45%  { transform: rotate(12deg) scale(1.06); }
+    70%  { transform: rotate(-7deg) scale(1.03); }
+    88%  { transform: rotate(4deg) scale(1.01); }
+    100% { transform: rotate(0deg) scale(1); }
+}
+
+/* Las 3 líneas se transforman en X cuando está abierto */
+.burger-menu-trigger.is-open .trigger-line:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+    background-color: #ffe600;
+}
+
+.burger-menu-trigger.is-open .trigger-line:nth-child(2) {
+    opacity: 0;
+}
+
+.burger-menu-trigger.is-open .trigger-line:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+    background-color: #ffe600;
+}
+
+/* =========================================================
+   BOX 2: FONDO OSCURO (BACKDROP) Y BARRERA NEGRA
+   ========================================================= */
+.burger-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+
+.burger-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.burger-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 115;
+    width: min(84vw, 330px);
+    height: 100dvh;
+    background-color: #07070a;
+    border-right: 2px solid #ff6a00; /* Borde leve neón naranja */
+    box-shadow:
+            4px 0 24px rgba(255, 106, 0, 0.32),
+            inset -2px 0 14px rgba(255, 60, 0, 0.18);
+    padding: 5.2rem 1.8rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+    transform: translateX(-105%);
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Al abrirse, la barrera también hace un vaivén muy sutil al asentarse */
+.burger-drawer.is-open {
+    transform: translateX(0);
+    animation: drawerCookSettle 0.55s ease-out;
+}
+
+@keyframes drawerCookSettle {
+    0%   { transform: translateX(-100%) skewX(-2deg); }
+    60%  { transform: translateX(0) skewX(1.2deg); }
+    82%  { transform: translateX(0) skewX(-0.6deg); }
+    100% { transform: translateX(0) skewX(0deg); }
+}
+
+.drawer-header {
+    margin-bottom: 1.2rem;
+}
+
+.drawer-brand {
+    font-family: "Pacifico", cursive;
+    font-size: 1.7rem;
+    color: #ff9429;
+    text-shadow:
+            0 2px 0 #a82000,
+            0 0 14px rgba(255, 106, 0, 0.75);
+}
+
+/* =========================================================
+   BOX 3: OPCIONES EN NARANJO NEÓN + RAYADO DE FUEGO
+   ========================================================= */
+.drawer-nav {
+    flex: 1;
+}
+
+.drawer-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+}
+
+.drawer-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    text-decoration: none;
+    padding: 0.25rem 0;
+    transition: transform 0.2s ease;
+}
+
+.drawer-link-text {
+    font-size: 1.08rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: #ff9429;
+    text-shadow:
+            0 0 8px rgba(255, 106, 0, 0.8),
+            0 0 18px rgba(255, 42, 0, 0.45);
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+/* Rayado irregular con degradado y brillo tipo llama */
+.fire-scratch {
+    display: block;
+    width: 88%;
+    height: 5px;
+    background: linear-gradient(
+            90deg,
+            #ff2a00 0%,
+            #ff6a00 32%,
+            #ffe600 58%,
+            #ff4500 82%,
+            transparent 100%
+    );
+    clip-path: polygon(
+            0% 75%, 8% 20%, 16% 85%, 26% 10%, 36% 80%,
+            48% 5%, 60% 78%, 72% 18%, 85% 75%, 100% 45%,
+            96% 100%, 0% 100%
+    );
+    filter: drop-shadow(0 0 5px #ff4500) drop-shadow(0 0 10px rgba(255, 123, 0, 0.75));
+    opacity: 0.85;
+    transform-origin: left center;
+    transition: width 0.28s ease, opacity 0.25s ease, filter 0.25s ease;
+}
+
+.drawer-link:hover {
+    transform: translateX(6px);
+}
+
+.drawer-link:hover .drawer-link-text {
+    color: #ffdd66;
+    text-shadow:
+            0 0 10px #ff7b00,
+            0 0 22px #ff2a00;
+}
+
+.drawer-link:hover .fire-scratch {
+    width: 100%;
+    opacity: 1;
+    animation: fireFlicker 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes fireFlicker {
+    0% {
+        filter: drop-shadow(0 0 5px #ff2a00) drop-shadow(0 0 10px #ff7b00);
+        transform: scaleY(1);
+    }
+    100% {
+        filter: drop-shadow(0 0 8px #ff6a00) drop-shadow(0 0 16px #ffe600);
+        transform: scaleY(1.25);
+    }
+}
+
+/* =========================================================
+   BOX 4: ESTAMPA CIRCULAR CON HAMBURGUESA AL FINAL
+   ========================================================= */
+.drawer-stamp-wrapper {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    padding-top: 1rem;
+}
+
+.burger-stamp {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    border: 2.5px dashed #ff6a00;
+    padding: 5px;
+    transform: rotate(-9deg);
+    box-shadow:
+            0 0 14px rgba(255, 106, 0, 0.35),
+            inset 0 0 12px rgba(255, 42, 0, 0.25);
+    opacity: 0.92;
+}
+
+.burger-stamp-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 148, 41, 0.85);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    background: radial-gradient(circle, rgba(255, 106, 0, 0.14) 0%, transparent 72%);
+}
+
+.stamp-burger-svg {
+    width: 44px;
+    height: 44px;
+    filter: drop-shadow(0 0 6px rgba(255, 90, 0, 0.75));
+}
+
+.stamp-top-text,
+.stamp-bottom-text {
+    font-size: 0.56rem;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    color: #ff9429;
+    text-shadow: 0 0 6px rgba(255, 85, 0, 0.8);
+}

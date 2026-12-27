@@ -1,0 +1,139 @@
+/* =========================================================
+   BOX 1: CONTENEDOR DEL PIE DE PÁGINA
+   ========================================================= */
+.lava-footer {
+    position: relative;
+    z-index: 4; /* Sobre las hamburguesas de fondo */
+    width: 100%;
+    padding: 4rem 1.5rem 3rem;
+    background-color: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Divisor sutil superior: grieta de calor */
+.lava-footer-divider {
+    width: min(80vw, 400px);
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ff3c00, #ffb700, #ff3c00, transparent);
+    box-shadow: 0 0 8px #ff4500;
+    margin-bottom: 2.5rem;
+}
+
+.lava-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    text-align: center;
+}
+
+.lava-footer-text {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+    color: #ff9e00;
+    text-shadow: 0 0 10px rgba(255, 60, 0, 0.7);
+}
+
+/* =========================================================
+   BOX 2: GRUPO DE ICONOS DE LAVA
+   ========================================================= */
+.lava-icons-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+}
+
+/* Botón base: roca volcánica con fuego en el borde */
+.lava-btn {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #09090d;
+    border: 2px solid #ff3c00;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow:
+            inset 0 0 12px rgba(255, 42, 0, 0.4),
+            0 0 10px rgba(255, 60, 0, 0.3);
+    transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s ease;
+}
+
+/* SVG con efecto magma */
+.lava-svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: #ff9e00;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 5px #ff2a00);
+    transition: stroke 0.25s ease, filter 0.25s ease;
+    animation: lavaPulse 3s ease-in-out infinite;
+}
+
+/* Animación de latido térmico */
+@keyframes lavaPulse {
+    0%, 100% {
+        stroke: #ff7700;
+        filter: drop-shadow(0 0 3px #ff2a00) drop-shadow(0 0 8px #ff5500);
+    }
+    50% {
+        stroke: #ffdd00;
+        filter: drop-shadow(0 0 6px #ff3c00) drop-shadow(0 0 12px #ff8800);
+    }
+}
+
+/* Efecto hover: la lava se enciende al máximo */
+.lava-btn:hover {
+    transform: translateY(-6px) scale(1.1);
+    border-color: #ffaa00;
+    box-shadow:
+            inset 0 0 16px rgba(255, 115, 0, 0.7),
+            0 0 22px rgba(255, 60, 0, 0.85),
+            0 0 35px rgba(255, 183, 0, 0.4);
+}
+
+.lava-btn:hover .lava-svg {
+    stroke: #ffffff;
+    filter: drop-shadow(0 0 6px #ff4500) drop-shadow(0 0 14px #ffb700);
+    animation-duration: 1.2s;
+}
+
+/* Tooltip emergente al pasar el cursor */
+.lava-tooltip {
+    position: absolute;
+    bottom: -32px;
+    background-color: #121217;
+    color: #ffb700;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid #ff3c00;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transform: translateY(-5px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    white-space: nowrap;
+}
+
+.lava-btn:hover .lava-tooltip {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.lava-copyright {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.35);
+    margin-top: 1rem;
+}

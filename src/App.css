@@ -1,11 +1,110 @@
-.contenedor {
-  text-align: center;
-  margin-top: 80px;
-  font-family: sans-serif;
+/* =========================================================
+   SHELL GLOBAL: VARIABLES DE TEMA PARA TODA LA PÁGINA
+   ========================================================= */
+.app-shell {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  background-color: var(--bg-color);
+  transition: background-color 0.35s ease;
 }
 
-button {
-  padding: 10px 20px;
-  font-size: 16px;
+/* TEMA OSCURO (PREDETERMINADO) */
+.app-shell.dark-mode {
+  --bg-color: #09090d;
+  --para-gradient: linear-gradient(180deg, #f5ff00 0%, #ff7b00 50%, #ff2a00 100%);
+  --para-shadow:
+          0 0 24px rgba(255, 106, 0, 0.85),
+          0 0 70px rgba(255, 42, 0, 0.45);
+  --para-border-left: 2px solid rgba(245, 255, 0, 0.9);
+  --para-border-right: 2px solid rgba(255, 60, 0, 0.95);
+
+  /* Título Hero */
+  --title-color: #ffffff;
+  --title-shadow:
+          0 3px 0 #ff6a00,
+          0 7px 0 #ff2a00,
+          0 0 22px rgba(255, 106, 0, 0.95),
+          0 0 48px rgba(255, 42, 0, 0.8);
+
+  /* Eslogan y flecha (más oscuro y rojo: sube la temperatura) */
+  --hot-title-color: #ffe2cc;
+  --hot-title-shadow:
+          0 3px 0 #d93800,
+          0 7px 0 #8f0f00,
+          0 0 20px rgba(255, 42, 0, 0.9),
+          0 0 44px rgba(190, 0, 20, 0.75);
+  --hot-arrow-filter: drop-shadow(0 3px 0 #8f0f00)
+  drop-shadow(0 0 14px rgba(255, 42, 0, 0.95));
+
+  --burger-filter: brightness(1.45) saturate(1.35)
+  drop-shadow(0 0 10px rgba(255, 153, 0, 0.65));
+
+  --btn-bg: #181820;
+  --btn-text: #f5ff00;
+  --btn-border: #ff6a00;
+}
+
+/* TEMA CLARO (OPCIONAL) */
+.app-shell.light-mode {
+  --bg-color: #ffffff;
+  --para-gradient: linear-gradient(180deg, #eaff00 0%, #ff9900 55%, #ff4d00 100%);
+  --para-shadow: 0 0 40px rgba(255, 115, 0, 0.25);
+  --para-border-left: 2px solid rgba(255, 240, 120, 0.55);
+  --para-border-right: 2px solid rgba(255, 77, 0, 0.55);
+
+  --title-color: #fff7e6;
+  --title-shadow:
+          0 3px 0 #ff5500,
+          0 7px 0 #e63e00,
+          0 12px 24px rgba(255, 77, 0, 0.75);
+
+  --hot-title-color: #ffefe2;
+  --hot-title-shadow:
+          0 3px 0 #cc2900,
+          0 7px 0 #7a0c00,
+          0 10px 22px rgba(204, 30, 0, 0.75);
+  --hot-arrow-filter: drop-shadow(0 3px 0 #7a0c00)
+  drop-shadow(0 6px 14px rgba(204, 30, 0, 0.65));
+
+  --burger-filter: drop-shadow(0 6px 10px rgba(62, 27, 8, 0.28));
+
+  --btn-bg: #18181b;
+  --btn-text: #ffffff;
+  --btn-border: rgba(0, 0, 0, 0.15);
+}
+
+.app-main {
+  width: 100%;
+}
+
+/* Botón fijo en esquina superior derecha */
+.theme-toggle-btn {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  border: 2px solid var(--btn-border);
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  font-weight: 600;
+  font-size: 0.9rem;
   cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transition:
+          transform 0.15s ease,
+          background-color 0.3s ease,
+          color 0.3s ease,
+          border-color 0.3s ease,
+          box-shadow 0.3s ease;
+}
+
+.theme-toggle-btn:hover {
+  transform: translateY(-2px);
+}
+
+.app-shell.dark-mode .theme-toggle-btn {
+  box-shadow: 0 0 16px rgba(255, 106, 0, 0.65);
 }

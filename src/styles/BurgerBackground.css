@@ -1,0 +1,35 @@
+/* Franja continua: centrada y fija en toda la altura de la pantalla */
+.global-parallelogram {
+    position: fixed;
+    top: -10vh;
+    bottom: -10vh;
+    left: 50%;
+    width: min(56vw, 680px);
+    background: var(--para-gradient);
+    transform: translateX(-50%) skewX(-18deg);
+    border-left: var(--para-border-left);
+    border-right: var(--para-border-right);
+    box-shadow: var(--para-shadow);
+    z-index: 1;
+    pointer-events: none;
+    transition:
+            box-shadow 0.35s ease,
+            background 0.35s ease,
+            border-color 0.35s ease;
+}
+
+/* Capa fija: las hamburguesas acompañan todo el recorrido */
+.global-burgers-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.burger-item {
+    position: absolute;
+    user-select: none;
+    filter: var(--burger-filter);
+    transition: filter 0.35s ease;
+}

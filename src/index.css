@@ -1,7 +1,26 @@
+/* Reset global: elimina cualquier margen o borde blanco por defecto */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    min-height: 100%;
+    background-color: #09090d; /* Fondo negro predeterminado */
+    overflow-x: clip;
+}
+
+/* Ocultar barra nativa para que mande el termómetro */
 html {
-    scrollbar-width: none; /* Firefox */
+    scrollbar-width: none;
 }
 
 html::-webkit-scrollbar {
-    display: none; /* Chrome, Edge, Safari */
+    display: none;
 }
