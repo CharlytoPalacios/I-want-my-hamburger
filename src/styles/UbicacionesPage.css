@@ -1,0 +1,366 @@
+/* =========================================================
+   BOX 1: CONTENEDOR GENERAL Y CAPA AMBIENTAL (LUCES + BROCHETAS)
+   ========================================================= */
+.ubicaciones-page {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    min-height: 100dvh;
+    padding: 5.5rem 1.5rem 4.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Capa encima del fondo (detrás del texto) */
+.ubicaciones-ambient-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Esferas de luz japonesas flotando hacia arriba */
+.jp-light-orb {
+    position: absolute;
+    bottom: -40px;
+    border-radius: 50%;
+    background: radial-gradient(
+            circle at 35% 35%,
+            #fff8d6 0%,
+            #ffe600 30%,
+            #ff7b00 65%,
+            rgba(255, 42, 0, 0) 100%
+    );
+    box-shadow:
+            0 0 14px rgba(255, 200, 60, 0.85),
+            0 0 28px rgba(255, 90, 0, 0.55);
+    opacity: 0;
+    animation: orbFloatUp 11s ease-in-out infinite;
+}
+
+@keyframes orbFloatUp {
+    0% {
+        transform: translateY(0) translateX(0) scale(0.75);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.78;
+    }
+    50% {
+        transform: translateY(-48vh) translateX(18px) scale(1);
+        opacity: 0.85;
+    }
+    85% {
+        opacity: 0.55;
+    }
+    100% {
+        transform: translateY(-105vh) translateX(-14px) scale(0.8);
+        opacity: 0;
+    }
+}
+
+/* Brochetas de carne repartidas al azar sobre el fondo */
+.floating-skewer {
+    position: absolute;
+    opacity: 0.42;
+    filter: drop-shadow(0 0 8px rgba(255, 90, 0, 0.55));
+    animation: skewerDrift 6s ease-in-out infinite alternate;
+}
+
+@keyframes skewerDrift {
+    0% {
+        margin-top: 0;
+    }
+    100% {
+        margin-top: -10px;
+    }
+}
+
+/* =========================================================
+   BOX 2: ENCABEZADO Y ESLOGAN DE VUELO
+   ========================================================= */
+.ubicaciones-header,
+.hanging-frames-grid,
+.ubicaciones-closing {
+    position: relative;
+    z-index: 2;
+}
+
+.ubicaciones-header {
+    width: min(92vw, 880px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    text-align: center;
+    margin-bottom: 3.2rem;
+}
+
+.ubicaciones-back-btn {
+    align-self: flex-start;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 106, 0, 0.75);
+    background-color: rgba(9, 9, 13, 0.85);
+    color: #ff9429;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(255, 60, 0, 0.28);
+    transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.ubicaciones-back-btn:hover {
+    transform: translateX(-3px);
+    border-color: #ffe600;
+    color: #ffe600;
+}
+
+.ubicaciones-title {
+    font-family: "Pacifico", cursive;
+    font-size: clamp(2.1rem, 5.5vw, 3.7rem);
+    color: #ff9429;
+    text-shadow:
+            0 2px 0 #8a1600,
+            0 0 14px rgba(255, 90, 0, 0.8),
+            0 0 28px rgba(255, 34, 0, 0.5);
+}
+
+.ubicaciones-fire-divider {
+    width: min(72vw, 320px);
+    height: 8px;
+    background: linear-gradient(90deg, #ff1e00, #ff6a00, #ffe600, #ff3300);
+    clip-path: polygon(
+            0% 80%, 10% 15%, 22% 78%, 36% 10%, 50% 75%,
+            64% 12%, 78% 78%, 90% 20%, 100% 82%, 96% 100%, 4% 100%
+    );
+    filter: drop-shadow(0 0 6px #ff3300) drop-shadow(0 0 12px #ff8800);
+}
+
+.ubicaciones-flight-slogan {
+    margin-top: 0.3rem;
+    font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+    font-weight: 800;
+    color: #ffe600;
+    text-shadow:
+            0 0 10px rgba(255, 148, 41, 0.85),
+            0 0 22px rgba(255, 42, 0, 0.55);
+}
+
+.ubicaciones-intro {
+    max-width: 64ch;
+    font-size: clamp(0.98rem, 2vw, 1.1rem);
+    line-height: 1.65;
+    color: #f3e6db;
+}
+
+/* =========================================================
+   BOX 3: 3 MARCOS SENCILLOS CON PIN CENTRAL (ESTILO COLGADERO)
+   ========================================================= */
+.hanging-frames-grid {
+    width: min(94vw, 1120px);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.6rem 1.8rem;
+    align-items: start;
+}
+
+.hanging-frame {
+    position: relative;
+    padding-top: 34px; /* Espacio para el pin y las cuerdas */
+    transform-origin: top center;
+    transition: transform 0.32s ease;
+}
+
+/* Leve balanceo tipo colgadero al pasar el cursor */
+.hanging-frame:hover {
+    animation: frameSwing 0.85s ease-in-out;
+}
+
+@keyframes frameSwing {
+    0%   { transform: rotate(0deg); }
+    25%  { transform: rotate(-1.6deg); }
+    55%  { transform: rotate(1.4deg); }
+    80%  { transform: rotate(-0.6deg); }
+    100% { transform: rotate(0deg); }
+}
+
+/* Pin al centro + dos cuerdas hacia los bordes del marco */
+.frame-hanger {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 110px;
+    height: 36px;
+    pointer-events: none;
+}
+
+.hanger-pin {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff5b8, #ff9429 55%, #b82200 100%);
+    border: 1.5px solid #ffe600;
+    box-shadow:
+            0 0 10px rgba(255, 148, 41, 0.9),
+            0 2px 6px rgba(0, 0, 0, 0.9);
+    z-index: 2;
+}
+
+.hanger-cord {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 1.5px;
+    height: 38px;
+    background: linear-gradient(180deg, #ffe600, rgba(255, 106, 0, 0.65));
+    transform-origin: top center;
+}
+
+.hanger-cord--left {
+    transform: rotate(42deg);
+}
+
+.hanger-cord--right {
+    transform: rotate(-42deg);
+}
+
+/* Cuerpo del marco sencillo */
+.frame-body {
+    padding: 1.55rem 1.45rem 1.7rem;
+    border-radius: 12px;
+    background-color: rgba(7, 7, 10, 0.9);
+    border: 1.5px solid rgba(255, 106, 0, 0.55);
+    box-shadow:
+            0 12px 28px rgba(0, 0, 0, 0.78),
+            inset 0 0 16px rgba(255, 60, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hanging-frame:hover .frame-body {
+    border-color: #ff9429;
+    box-shadow:
+            0 16px 34px rgba(0, 0, 0, 0.85),
+            0 0 22px rgba(255, 90, 0, 0.28);
+}
+
+.frame-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.frame-badge {
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #ffe600;
+}
+
+.frame-pin-icon {
+    color: #ff6a00;
+    filter: drop-shadow(0 0 6px rgba(255, 90, 0, 0.75));
+}
+
+.frame-title {
+    font-size: 1.38rem;
+    font-weight: 800;
+    color: #ff9429;
+    text-shadow: 0 0 10px rgba(255, 90, 0, 0.55);
+}
+
+.frame-subtitle {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #ffc285;
+    margin-top: -0.35rem;
+}
+
+.frame-spot-pill {
+    padding: 0.45rem 0.75rem;
+    border-radius: 8px;
+    background-color: rgba(255, 106, 0, 0.1);
+    border: 1px dashed rgba(255, 148, 41, 0.45);
+    font-size: 0.85rem;
+    color: #ffd8b0;
+}
+
+.frame-description {
+    font-size: 0.95rem;
+    line-height: 1.68;
+    color: #f3e6db;
+}
+
+/* =========================================================
+   BOX 4: CIERRE DE RESERVA
+   ========================================================= */
+.ubicaciones-closing {
+    width: min(92vw, 840px);
+    margin-top: 3.2rem;
+    padding: clamp(1.6rem, 3.8vw, 2.4rem);
+    border-radius: 14px;
+    background: radial-gradient(
+            circle at 50% 0%,
+            rgba(255, 90, 0, 0.16) 0%,
+            rgba(7, 7, 10, 0.94) 72%
+    );
+    border: 1.5px solid #ff4500;
+    box-shadow:
+            0 14px 36px rgba(0, 0, 0, 0.82),
+            0 0 24px rgba(255, 60, 0, 0.28);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.9rem;
+}
+
+.ubicaciones-closing-text {
+    max-width: 62ch;
+    font-size: clamp(0.98rem, 2vw, 1.08rem);
+    line-height: 1.7;
+    color: #f3e6db;
+}
+
+.ubicaciones-closing-punch {
+    font-family: "Pacifico", cursive;
+    font-size: clamp(1.35rem, 3.4vw, 1.95rem);
+    color: #ff9429;
+    text-shadow:
+            0 2px 0 #8a1600,
+            0 0 14px rgba(255, 90, 0, 0.78);
+}
+
+.ubicaciones-cta-btn {
+    margin-top: 0.4rem;
+    padding: 0.8rem 1.7rem;
+    border-radius: 999px;
+    border: 2px solid #ff6a00;
+    background-color: #09090d;
+    color: #ff9429;
+    font-size: 0.98rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 0 16px rgba(255, 69, 0, 0.45);
+    transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ubicaciones-cta-btn:hover {
+    transform: translateY(-2px);
+    border-color: #ffe600;
+    color: #ffe600;
+    box-shadow: 0 0 24px rgba(255, 148, 41, 0.75);
+}

@@ -28,7 +28,6 @@ export default function SloganLaserSection({ onOpenCatalog }) {
                     Conócenos más, tenemos un gusto hamburguesero
                 </h2>
 
-                {/* Flecha 1 + Recuadro 1: Enfoque universitario y antojo */}
                 <HotArrow />
 
                 <article className="laser-frame" aria-label="Nuestra historia y enfoque">
@@ -45,7 +44,6 @@ export default function SloganLaserSection({ onOpenCatalog }) {
                     </div>
                 </article>
 
-                {/* Flecha 2 reciclada + Recuadro 2 reciclado: Variedad y promos */}
                 <HotArrow />
 
                 <article className="laser-frame" aria-label="Variedad y promociones">
@@ -60,7 +58,6 @@ export default function SloganLaserSection({ onOpenCatalog }) {
                     </div>
                 </article>
 
-                {/* Flecha 3 + Recuadro final interactivo hacia el Catálogo */}
                 <HotArrow />
 
                 <button
@@ -69,10 +66,10 @@ export default function SloganLaserSection({ onOpenCatalog }) {
                     onClick={onOpenCatalog}
                     aria-label="Atrévete a revisar el menú y abrir el catálogo completo"
                 >
-          <span className="laser-core laser-core--cta">
-            <span className="cta-menu-phrase">Atrévete a revisar el menú</span>
-            <span className="cta-fire-underline" aria-hidden="true" />
-          </span>
+                    <span className="laser-core laser-core--cta">
+                        <span className="cta-menu-phrase">Atrévete a revisar el menú</span>
+                        <span className="cta-fire-underline" aria-hidden="true" />
+                    </span>
                 </button>
             </div>
         </section>

@@ -1,0 +1,221 @@
+/* =========================================================
+   BOX 1: CONTENEDOR GENERAL Y ENCABEZADO
+   ========================================================= */
+.acerca-page {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    min-height: 100dvh;
+    padding: 5.5rem 1.5rem 4.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.acerca-header {
+    width: min(92vw, 820px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.acerca-back-btn {
+    align-self: flex-start;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 106, 0, 0.75);
+    background-color: rgba(9, 9, 13, 0.85);
+    color: #ff9429;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(255, 60, 0, 0.28);
+    transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.acerca-back-btn:hover {
+    transform: translateX(-3px);
+    border-color: #ffe600;
+    color: #ffe600;
+}
+
+.acerca-title {
+    font-family: "Pacifico", cursive;
+    font-size: clamp(2.1rem, 5.5vw, 3.7rem);
+    color: #ff9429;
+    text-shadow:
+            0 2px 0 #8a1600,
+            0 0 14px rgba(255, 90, 0, 0.8),
+            0 0 28px rgba(255, 34, 0, 0.5);
+}
+
+.acerca-subtitle {
+    font-size: clamp(1rem, 2.2vw, 1.15rem);
+    color: #ffc285;
+    letter-spacing: 0.3px;
+}
+
+.acerca-fire-divider {
+    width: min(72vw, 300px);
+    height: 8px;
+    margin-top: 0.3rem;
+    background: linear-gradient(90deg, #ff1e00, #ff6a00, #ffe600, #ff3300);
+    clip-path: polygon(
+            0% 80%, 10% 15%, 22% 78%, 36% 10%, 50% 75%,
+            64% 12%, 78% 78%, 90% 20%, 100% 82%, 96% 100%, 4% 100%
+    );
+    filter: drop-shadow(0 0 6px #ff3300) drop-shadow(0 0 12px #ff8800);
+}
+
+/* =========================================================
+   BOX 2: FLUJO DE HISTORIA + ESLÓGANES INTERCALADOS
+   ========================================================= */
+.acerca-story-flow {
+    width: min(92vw, 820px);
+    display: flex;
+    flex-direction: column;
+    gap: 2.2rem;
+}
+
+.acerca-block-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.acerca-slogan-strip {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    padding-left: 0.35rem;
+}
+
+.acerca-tag {
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #ffe600;
+    text-shadow: 0 0 8px rgba(255, 106, 0, 0.75);
+}
+
+.acerca-slogan {
+    font-size: clamp(1.22rem, 2.8vw, 1.65rem);
+    font-weight: 800;
+    line-height: 1.3;
+    color: #ff9429;
+    text-shadow:
+            0 0 10px rgba(255, 90, 0, 0.65),
+            0 2px 4px rgba(0, 0, 0, 0.85);
+}
+
+/* Tarjeta limpia con acento de fuego lateral (sin recargar) */
+.acerca-card {
+    width: 100%;
+    padding: clamp(1.4rem, 3.2vw, 2.1rem) clamp(1.3rem, 3.5vw, 2.2rem);
+    border-radius: 12px;
+    background-color: rgba(7, 7, 10, 0.88);
+    border: 1px solid rgba(255, 106, 0, 0.38);
+    border-left: 4px solid #ff5500;
+    box-shadow:
+            0 10px 28px rgba(0, 0, 0, 0.72),
+            inset 0 0 18px rgba(255, 60, 0, 0.08);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.acerca-card:hover {
+    border-color: rgba(255, 148, 41, 0.75);
+    box-shadow:
+            0 12px 32px rgba(0, 0, 0, 0.8),
+            0 0 20px rgba(255, 90, 0, 0.22);
+}
+
+.acerca-paragraph {
+    font-size: clamp(0.98rem, 2vw, 1.08rem);
+    line-height: 1.78;
+    color: #f3e6db;
+}
+
+/* Separador corto de fuego entre bloques */
+.acerca-mini-flame {
+    width: 120px;
+    height: 4px;
+    margin-top: 0.8rem;
+    border-radius: 99px;
+    background: linear-gradient(90deg, transparent, #ff3300, #ffe600, #ff3300, transparent);
+    box-shadow: 0 0 10px rgba(255, 90, 0, 0.75);
+}
+
+/* =========================================================
+   BOX 3: CIERRE DESTACADO (META DEL CARRITO)
+   ========================================================= */
+.acerca-goal-box {
+    margin-top: 1.2rem;
+    padding: clamp(1.8rem, 4vw, 2.6rem);
+    border-radius: 14px;
+    background: radial-gradient(
+            circle at 50% 0%,
+            rgba(255, 90, 0, 0.16) 0%,
+            rgba(7, 7, 10, 0.94) 72%
+    );
+    border: 1.5px solid #ff4500;
+    box-shadow:
+            0 14px 36px rgba(0, 0, 0, 0.82),
+            0 0 24px rgba(255, 60, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.9rem;
+}
+
+.acerca-goal-label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    color: #ffe600;
+}
+
+.acerca-goal-slogan {
+    font-family: "Pacifico", cursive;
+    font-size: clamp(1.45rem, 3.6vw, 2.1rem);
+    line-height: 1.3;
+    color: #ff9429;
+    text-shadow:
+            0 2px 0 #8a1600,
+            0 0 14px rgba(255, 90, 0, 0.75);
+}
+
+.acerca-goal-text {
+    max-width: 58ch;
+    font-size: clamp(0.98rem, 2vw, 1.1rem);
+    line-height: 1.7;
+    color: #ffd7b3;
+}
+
+.acerca-cta-btn {
+    margin-top: 0.6rem;
+    padding: 0.8rem 1.7rem;
+    border-radius: 999px;
+    border: 2px solid #ff6a00;
+    background-color: #09090d;
+    color: #ff9429;
+    font-size: 0.98rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 0 16px rgba(255, 69, 0, 0.45);
+    transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.acerca-cta-btn:hover {
+    transform: translateY(-2px);
+    border-color: #ffe600;
+    color: #ffe600;
+    box-shadow: 0 0 24px rgba(255, 148, 41, 0.75);
+}

@@ -1,24 +1,66 @@
 /* =========================================================
-   BOX 1: PÁGINA VACÍA DE CATÁLOGO (SIN FRANJA DIAGONAL)
+   BOX 1: CONTENEDOR GENERAL + CAPA AMBIENTAL (BROCHETAS Y BURGERS EN LLAMAS)
    ========================================================= */
 .catalogo-page {
     position: relative;
     z-index: 3;
     width: 100%;
     min-height: 100dvh;
-    padding: 5.5rem 1.5rem 4rem;
+    padding: 5.5rem 1.5rem 5rem;
     display: flex;
     flex-direction: column;
     align-items: center;
+    overflow: hidden;
 }
 
+.catalogo-ambient-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.cat-floating-skewer {
+    position: absolute;
+    opacity: 0.36;
+    filter: drop-shadow(0 0 8px rgba(255, 90, 0, 0.55));
+    animation: catAmbientFloat 6.5s ease-in-out infinite alternate;
+}
+
+.cat-floating-flaming-burger {
+    position: absolute;
+    opacity: 0.3;
+    filter: drop-shadow(0 0 10px rgba(255, 69, 0, 0.65));
+    animation: catAmbientFloat 8s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes catAmbientFloat {
+    0% {
+        margin-top: 0;
+    }
+    100% {
+        margin-top: -12px;
+    }
+}
+
+.catalogo-header,
+.catalogo-sections-wrap {
+    position: relative;
+    z-index: 2;
+}
+
+/* =========================================================
+   BOX 2: ENCABEZADO Y FILTROS
+   ========================================================= */
 .catalogo-header {
-    width: min(92vw, 960px);
+    width: min(94vw, 1140px);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1.2rem;
+    gap: 0.85rem;
     text-align: center;
+    margin-bottom: 3rem;
 }
 
 .catalogo-back-btn {
@@ -41,19 +83,48 @@
     color: #ffe600;
 }
 
+.catalogo-hero-emblem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.header-flaming-icon {
+    filter: drop-shadow(0 0 12px rgba(255, 90, 0, 0.85));
+    animation: burgerHeatPulse 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes burgerHeatPulse {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        transform: translateY(-4px) scale(1.05);
+    }
+}
+
 .catalogo-title {
     font-family: "Pacifico", cursive;
     font-size: clamp(2.1rem, 5.5vw, 3.8rem);
     color: #ff9429;
     text-shadow:
             0 2px 0 #8a1600,
-            0 0 14px rgba(255, 90, 0, 0.8),
+            0 0 14px rgba(255, 90, 0, 0.85),
             0 0 28px rgba(255, 34, 0, 0.55);
 }
 
+.catalogo-subtitle {
+    max-width: 62ch;
+    font-size: clamp(0.98rem, 2vw, 1.1rem);
+    line-height: 1.6;
+    color: #ffd6b0;
+}
+
 .catalogo-fire-line {
-    width: min(75vw, 320px);
-    height: 8px;
+    width: min(78vw, 360px);
+    height: 9px;
     background: linear-gradient(90deg, #ff1e00, #ff6a00, #ffe600, #ff3300);
     clip-path: polygon(
             0% 80%, 10% 15%, 22% 78%, 36% 10%, 50% 75%,
@@ -62,8 +133,438 @@
     filter: drop-shadow(0 0 6px #ff3300) drop-shadow(0 0 12px #ff8800);
 }
 
-/* Espacio limpio preparado para futuras tarjetas */
-.catalogo-empty-stage {
-    width: min(92vw, 1100px);
-    min-height: 60vh;
+.catalogo-filters {
+    margin-top: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+}
+
+.filter-pill {
+    padding: 0.55rem 1.05rem;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 106, 0, 0.5);
+    background-color: rgba(7, 7, 10, 0.88);
+    color: #ffc285;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filter-pill:hover {
+    border-color: #ff9429;
+    color: #ffe600;
+}
+
+.filter-pill.is-active {
+    border-color: #ffe600;
+    background: linear-gradient(90deg, rgba(255, 42, 0, 0.35), rgba(255, 148, 41, 0.3));
+    color: #ffe600;
+    box-shadow: 0 0 14px rgba(255, 106, 0, 0.55);
+}
+
+/* =========================================================
+   BOX 3: BLOQUES DE SECCIÓN
+   ========================================================= */
+.catalogo-sections-wrap {
+    width: min(94vw, 1180px);
+    display: flex;
+    flex-direction: column;
+    gap: 4.2rem;
+}
+
+.cat-block {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+}
+
+.cat-block-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    border-left: 4px solid #ff5500;
+    padding-left: 1rem;
+}
+
+.cat-block-tag {
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #ffe600;
+}
+
+.cat-block-title {
+    font-family: "Pacifico", cursive;
+    font-size: clamp(1.65rem, 3.8vw, 2.35rem);
+    color: #ff9429;
+    text-shadow:
+            0 2px 0 #7a1200,
+            0 0 12px rgba(255, 90, 0, 0.65);
+}
+
+.cat-block-slogan {
+    font-size: 0.98rem;
+    color: #f3e6db;
+    opacity: 0.92;
+}
+
+/* =========================================================
+   BOX 4: MARCOS NEÓN CON FUEGO EN LOS BORDES (BASE + VARIACIONES)
+   ========================================================= */
+.fire-neon-card {
+    position: relative;
+    border-radius: 14px;
+    padding: 1.05rem;
+    background-color: rgba(7, 7, 10, 0.92);
+    border: 1.5px solid #ff5500;
+    box-shadow:
+            0 12px 30px rgba(0, 0, 0, 0.82),
+            0 0 14px rgba(255, 69, 0, 0.3),
+            inset 0 0 14px rgba(255, 42, 0, 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Borde inferior de fuego en cada tarjeta */
+.fire-neon-card::after {
+    content: "";
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    bottom: -4px;
+    height: 7px;
+    background: linear-gradient(90deg, #ff1e00, #ff6a00, #ffe600, #ff6a00, #ff1e00);
+    clip-path: polygon(
+            0% 100%, 6% 20%, 14% 85%, 24% 10%, 34% 80%,
+            46% 0%, 56% 78%, 68% 12%, 78% 85%, 90% 22%, 100% 100%
+    );
+    filter: drop-shadow(0 0 6px #ff3c00);
+    opacity: 0.8;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Destello lateral de fuego */
+.fire-neon-card::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 230, 0, 0.22);
+    pointer-events: none;
+}
+
+.fire-neon-card:hover {
+    transform: translateY(-4px);
+    border-color: #ffae00;
+    box-shadow:
+            0 18px 38px rgba(0, 0, 0, 0.9),
+            0 0 26px rgba(255, 106, 0, 0.55),
+            inset 0 0 18px rgba(255, 90, 0, 0.22);
+}
+
+.fire-neon-card:hover::after {
+    opacity: 1;
+    transform: scaleY(1.25);
+}
+
+/* Tarjeta destacada (Dobles) con llama más intensa y cresta de burger */
+.fire-neon-card--featured {
+    border-width: 2px;
+    border-color: #ff8800;
+    background: radial-gradient(
+            circle at 50% 0%,
+            rgba(255, 72, 0, 0.16) 0%,
+            rgba(7, 7, 10, 0.95) 68%
+    );
+    box-shadow:
+            0 14px 36px rgba(0, 0, 0, 0.88),
+            0 0 22px rgba(255, 90, 0, 0.48),
+            inset 0 0 18px rgba(255, 60, 0, 0.2);
+}
+
+.featured-flame-crest {
+    position: absolute;
+    top: -18px;
+    right: 14px;
+    z-index: 4;
+    background-color: #09090d;
+    border: 1.5px solid #ffe600;
+    border-radius: 50%;
+    padding: 4px;
+    box-shadow: 0 0 14px rgba(255, 148, 41, 0.8);
+}
+
+/* =========================================================
+   BOX 5: LAYOUTS VARIADOS POR SECCIÓN
+   ========================================================= */
+.plancha-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem 1.6rem;
+}
+
+/* Bloque 2: Tarjetas horizontales divididas (Tokio & Veggie) */
+.split-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+    gap: 1.8rem;
+}
+
+.fire-neon-card--split {
+    display: grid;
+    grid-template-columns: minmax(180px, 44%) 1fr;
+    align-items: stretch;
+    gap: 1.15rem;
+}
+
+/* Bloque 3: Papas & Pollo */
+.sides-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.7rem;
+}
+
+/* Bloque 4: Vitrina compacta de Latas */
+.drinks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.5rem;
+}
+
+.fire-neon-card--drink {
+    border-color: rgba(255, 123, 0, 0.65);
+}
+
+/* =========================================================
+   BOX 6: MARCO VACÍO PARA FOTOS
+   ========================================================= */
+.photo-frame-slot {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 10px;
+    background: radial-gradient(
+            circle at 50% 42%,
+            rgba(255, 106, 0, 0.14) 0%,
+            #050507 78%
+    );
+    border: 1.5px dashed rgba(255, 148, 41, 0.72);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    overflow: hidden;
+    padding: 0.8rem;
+    text-align: center;
+}
+
+.fire-neon-card--split .photo-frame-slot {
+    height: 100%;
+    min-height: 210px;
+    aspect-ratio: auto;
+}
+
+.photo-frame-slot--tall {
+    aspect-ratio: 4 / 4;
+}
+
+.slot-badge {
+    position: absolute;
+    top: 0.55rem;
+    left: 0.55rem;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.1px;
+    color: #ffe600;
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    background-color: rgba(9, 9, 13, 0.85);
+    border: 1px solid rgba(255, 148, 41, 0.6);
+}
+
+.slot-camera-ring {
+    padding: 0.42rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 106, 0, 0.65);
+    background-color: rgba(255, 60, 0, 0.12);
+    color: #ff9429;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.slot-hint {
+    font-size: 0.78rem;
+    color: rgba(255, 194, 133, 0.7);
+}
+
+/* Clase lista para cuando insertes tus <img> reales */
+.slot-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* =========================================================
+   BOX 7: TEXTOS, ESLÓGANES, SELECTORES Y BOTONES
+   ========================================================= */
+.card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.55rem;
+}
+
+.card-name {
+    font-size: 1.28rem;
+    font-weight: 800;
+    color: #ff9429;
+    text-shadow: 0 0 10px rgba(255, 90, 0, 0.55);
+}
+
+.card-name--compact {
+    font-size: 1.12rem;
+}
+
+/* Slogan individual destacado */
+.card-slogan {
+    font-size: 0.92rem;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.4;
+    color: #ffe600;
+    text-shadow: 0 0 8px rgba(255, 106, 0, 0.55);
+}
+
+.card-slogan--compact {
+    font-size: 0.85rem;
+}
+
+.card-desc {
+    font-size: 0.92rem;
+    line-height: 1.62;
+    color: #f3e6db;
+    flex: 1;
+}
+
+.card-desc--compact {
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.25rem;
+}
+
+.card-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+    background-color: rgba(255, 106, 0, 0.12);
+    border: 1px solid rgba(255, 148, 41, 0.35);
+    color: #ffd0a0;
+}
+
+/* Selector de tamaños (Pequeño / Mediano / XL) o sabores */
+.option-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-top: 0.25rem;
+}
+
+.option-label {
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #ffb870;
+}
+
+.option-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.mini-pill {
+    padding: 0.34rem 0.68rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 106, 0, 0.5);
+    background-color: #09090d;
+    color: #ffc285;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mini-pill:hover {
+    border-color: #ff9429;
+    color: #ffe600;
+}
+
+.mini-pill.is-selected {
+    border-color: #ffe600;
+    background-color: rgba(255, 90, 0, 0.28);
+    color: #ffe600;
+    box-shadow: 0 0 10px rgba(255, 106, 0, 0.5);
+}
+
+.card-order-btn {
+    margin-top: 0.55rem;
+    width: 100%;
+    padding: 0.72rem 1rem;
+    border-radius: 10px;
+    border: 1.5px solid #ff6a00;
+    background-color: #09090d;
+    color: #ff9429;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card-order-btn:hover {
+    transform: translateY(-1px);
+    border-color: #ffe600;
+    color: #ffe600;
+    box-shadow: 0 0 16px rgba(255, 106, 0, 0.55);
+}
+
+.card-order-btn--compact {
+    padding: 0.58rem 0.8rem;
+    font-size: 0.84rem;
+}
+
+/* =========================================================
+   RESPONSIVE MÓVIL
+   ========================================================= */
+@media (max-width: 680px) {
+    .split-cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fire-neon-card--split {
+        grid-template-columns: 1fr;
+    }
+
+    .fire-neon-card--split .photo-frame-slot {
+        min-height: 180px;
+        aspect-ratio: 16 / 10;
+    }
 }

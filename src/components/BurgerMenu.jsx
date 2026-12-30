@@ -46,7 +46,13 @@ export default function BurgerMenu({ onNavigate }) {
     }, []);
 
     const handleOptionClick = (e, id) => {
-        if (id === "inicio" || id === "catalogo") {
+        if (
+            id === "inicio" ||
+            id === "catalogo" ||
+            id === "acerca" ||
+            id === "ubicaciones" ||
+            id === "promo"
+        ) {
             e.preventDefault();
             onNavigate?.(id);
         }
